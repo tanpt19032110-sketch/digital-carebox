@@ -202,13 +202,55 @@ downloadAudioButton.addEventListener("click", function() {
 const messageInput = document.getElementById("messageInput");
 const finishCareboxButton = document.getElementById("finishCareboxButton");
 const finishStatus = document.getElementById("finishStatus");
-finishCareboxButton.addEventListener("click", function() {
-    const careboxData = {
-        music: musicInput.value,
-        message: messageInput.value,
-        drawing: drawingCanvas.toDataURL("image/png"),
-        recording: recordingBlob
-    };
-    console.log(careboxData);
-    finishStatus.textContent = "Carebox đã được đóng gói thành công!";
+
+finishCareboxButton.addEventListener("click", async function() {
+    finishStatus.textContent = "Đang đóng gói Carebox...";
+    finishCareboxButton.disabled = true;
+
+    try {
+        const drawingData = drawingCanvas.toDataURL("image/png");
+        const drawingFile = await fetch(drawingData).then(response => response.blob());
+        const formData = new FormData();
+        formData.append("music", musicInput.value);
+        formData.append("message", messageInput.value);
+        formData.append("drawing", drawingFile, "drawing.png");
+        if (recordingBlob && recordingBlob.size > 0) {
+            formData.append("recording", recordingBlob, "recording.webm");
+        }
+        const response = await fetch(
+            "https://crvuurwgzyvxwtprnoli.supabase.co/functions/v1/create-carebox",
+            {
+                method: "POST",
+                headers: {
+                    "apikey": "sb_publishable_j55DEvaMWcnnWmPZoq8hSA_8prBqQYa",
+                    "Authorization": "Bearer sb_publishable_j55DEvaMWcnnWmPZoq8hSA_8prBqQYa"
+                },
+                body: formData
+            }
+        );
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.error || "Không thể tạo Carebox");
+        }
+        const shareLink =
+            window.location.origin +
+            "/?id=" +
+            encodeURIComponent(result.public_id);
+        finishStatus.textContent = "Carebox đã được đóng gói thành công!";
+        finishStatus.innerHTML = `
+            <p>🎁 Món quà của bạn đã sẵn sàng!</p>
+            <a href="${shareLink}" target="_blank">${shareLink}</a>
+            <button id="copyCareboxLink">Sao chép đường link</button>
+        `;
+        document.getElementById("copyCareboxLink")
+            .addEventListener("click", async function() {
+                await navigator.clipboard.writeText(shareLink);
+                this.textContent = "Đã sao chép!";
+            });
+    } catch (error) {
+        console.error("Carebox error:", error);
+        finishStatus.textContent = "Có lỗi: " + error.message;
+    } finally {
+        finishCareboxButton.disabled = false;
+    }
 });
