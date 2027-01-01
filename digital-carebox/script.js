@@ -91,6 +91,10 @@ clearDrawingButton.addEventListener("click", function() {
 
 const recordingSection = document.getElementById("recordingSection");
 
+RecordButton.addEventListener("click", function() {
+    recordingSection.classList.remove("hidden");
+});
+
 const startRecordButton = document.getElementById("startRecordButton");
 const stopRecordButton = document.getElementById("stopRecordButton");
 
