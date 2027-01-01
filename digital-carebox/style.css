@@ -1,0 +1,104 @@
+body {
+    background-color: #fdf6f0;
+    color: #4a3a35;
+    text-align: center;
+    font-family: Tahoma, serif;
+}
+
+h1 {
+    font-size: 50px;
+}
+
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 25px;
+    background-color: #d98c8c;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+.carebox {
+    margin: 40px auto;
+    padding: 30px;
+    max-width: 700px;
+    background-color: white;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+.hidden {
+    display: none;
+}
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+.options button{
+    background-color: #f3c4c4;
+    color:#4a3a35;
+}
+.message-box{
+    margin-top: 25px;
+}
+.message-box textarea {
+    width: 100%;
+    max-width: 600px;
+    height: 150px;
+    padding: 15px;
+    border: 2px solid #f3c4c4;
+    border-radius: 15px;
+    font-size: 16px;
+    font-family: Tahoma, serif;
+    resize: vertical;
+    box-sizing:border-box;
+}
+.feature-section {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #fffaf7;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+.drawing-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+#drawingCanvas {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 0 auto;
+    background-color: white;
+    border: 2px solid #f0c5c5;
+    border-radius: 12px;
+    cursor: crosshair;
+    touch-action: none;
+}
+.drawing-tools button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 12px;
+    background-color: #f3c4c4;
+    color: #4a3a35;
+    cursor: pointer;
+}
+.drawing-tools button:hover {
+    background-color: #e9aaaa;
+}
+#recordingSection {
+    margin-top: 20px;
+}
+#audioPlayback {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
