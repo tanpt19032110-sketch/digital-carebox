@@ -218,7 +218,7 @@ finishCareboxButton.addEventListener("click", async function() {
             formData.append("recording", recordingBlob, "recording.webm");
         }
         const response = await fetch(
-            "https://crvuurwgzyvxwtprnoli.supabase.co/functions/v1/create-carebox",
+            "https://crvuurwgzyvxwtprnoli.supabase.co",
             {
                 method: "POST",
                 headers: {
