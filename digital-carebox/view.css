@@ -1,0 +1,53 @@
+body {
+    background-color: #fdf6f0;
+    color: #4a3a35;
+    font-family: Tahoma, sans-serif;
+    text-align: center;
+    padding: 30px;
+}
+
+.carebox-container {
+    background-color: white;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    color: #d98989;
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-top: 30px;
+    color: #bd7777;
+}
+
+#messageContent {
+    white-space: pre-wrap;
+    font-size: 18px;
+}
+
+#drawingContent img {
+    max-width: 100%;
+    border-radius: 15px;
+}
+
+#recordingContent audio {
+    width: 100%;
+    max-width: 400px;
+}
+
+#musicContent a {
+    color: #bd7777;
+}
+
+.hidden {
+    display: none;
+}
+
+#errorMessage {
+    color: #c0392b;
+}
