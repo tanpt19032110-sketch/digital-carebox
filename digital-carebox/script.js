@@ -233,9 +233,9 @@ finishCareboxButton.addEventListener("click", async function() {
             throw new Error(result.error || "Không thể tạo Carebox");
         }
         const shareLink =
-            window.location.origin +
-            "/?id=" +
-            encodeURIComponent(result.public_id);
+    window.location.origin +
+    "/digital-carebox/view.html?id=" +
+    encodeURIComponent(result.public_id);
         finishStatus.textContent = "Carebox đã được đóng gói thành công!";
         finishStatus.innerHTML = `
             <p>🎁 Món quà của bạn đã sẵn sàng!</p>
