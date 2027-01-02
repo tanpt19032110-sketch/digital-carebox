@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Carebox</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Digital Carebox</h1>
+    <button id="openButton">
+        Mở carebox nè<3 
+    </button>
+    <div id="carebox" class="carebox hidden">
+        <h2>Digital Carebox của bạn</h2>
+        <p>
+            Nơi để gửi gắm những điều đặc biệt
+        </p>
+        <div class="options">
+            <button id="DrawButton">Tranh 🎨</button>
+            <button id="RecordButton">Ghi âm 🎙️</button>
+            <button id="MusicButton">Bài hát 🎵</button>
+            <button id="MessageButton">Lời nhắn nhủ</button>
+        </div>
+        <div id="messageBox" class="hidden">
+<textarea
+    id="messageInput"
+    placeholder="Hãy viết những điều bạn muốn nói"
+></textarea>
+        <div id="MusicBox" class="hidden">
+                <h3>Tặng một bài nhạc</h3>
+                <input 
+                type="text"
+                id="musicInput"
+                placeholder="Dán link nhạc từ Youtube music nào ">
+                <button id="addMusicButton">Thêm bài nhạc</button>
+                <div id="musicResult"></div>
+            </div>
+
+<section id="drawingSection" class="feature-section hidden">
+    <h2>Vẽ một bức tranh 🎨</h2>
+
+    <div class="drawing-tools">
+        <label for="brushColor">Màu vẽ:</label>
+        <input type="color" id="brushColor" value="#d98c8c">
+
+        <label for="brushSize">Nét vẽ:</label>
+        <input type="range" id="brushSize" min="1" max="20" value="5">
+
+        <button id="clearDrawingButton">Xóa tranh</button>
+        <button id="saveDrawingButton">Lưu tranh</button>
+    </div>
+
+    <canvas id="drawingCanvas" width="600" height="350"></canvas>
+
+    <p id="drawingStatus"></p>
+</section>
+<div id="recordingSection" class="hidden">
+    <h3>🎙️ Ghi âm lời nhắn</h3>
+    <button id="startRecordButton">Bắt đầu ghi âm</button>
+    <button id="stopRecordButton" disabled>
+        Dừng ghi âm
+    </button>
+    <audio id="audioPlayback" controls></audio>
+    <button id="downloadAudioButton" disabled>
+    Lưu bản ghi âm
+</button>
+    <p id="recordingStatus"></p>
+</div>
+<div id="finishSection">
+    <h2>Hoàn tất món quà của bạn 💌</h2>
+    <button id="finishCareboxButton">
+        Hoàn tất Carebox
+    </button>
+    <p id="finishStatus"></p>
+</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
