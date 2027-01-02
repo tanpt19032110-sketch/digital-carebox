@@ -28,10 +28,12 @@ async function loadCarebox() {
             throw new Error("Không thể tải dữ liệu từ Supabase!");
         }
         const data = await response.json();
-        if (data.length === 0) {
-            throw new Error("Không tìm thấy món quà này!");
-        }
-        const carebox = data[0];
+
+if (!data || !data.public_id) {
+    throw new Error("Không tìm thấy món quà này!");
+}
+
+const carebox = data;
         messageContent.textContent = carebox.message || "Không có lời nhắn.";
         if (carebox.music) {
             const musicLink = document.createElement("a");
